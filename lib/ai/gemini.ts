@@ -116,7 +116,8 @@ function createClient(apiKey: string): GoogleGenAI {
 export async function validateApiKey(
   apiKey: string
 ): Promise<{ valid: boolean; error?: GeminiError }> {
-  if (!apiKey || !apiKey.trim().startsWith("AIza") && !apiKey.trim().startsWith("AQ")) {
+  const trimmedKey = apiKey?.trim() ?? "";
+  if (!trimmedKey || (!trimmedKey.startsWith("AIza") && !trimmedKey.startsWith("AQ"))) {
     return {
       valid: false,
       error: new GeminiError(
