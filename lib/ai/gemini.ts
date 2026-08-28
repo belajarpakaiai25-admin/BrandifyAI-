@@ -116,12 +116,12 @@ function createClient(apiKey: string): GoogleGenAI {
 export async function validateApiKey(
   apiKey: string
 ): Promise<{ valid: boolean; error?: GeminiError }> {
-  if (!apiKey || !apiKey.trim().startsWith("AIza")) {
+  if (!apiKey || !apiKey.trim().startsWith("AIza") && !apiKey.trim().startsWith("AQ")) {
     return {
       valid: false,
       error: new GeminiError(
         "invalid-key",
-        "Ini sepertinya bukan API Key Gemini yang valid. Key harus diawali dengan 'AIza'.",
+        "Ini sepertinya bukan API Key Gemini yang valid. Key biasanya diawali dengan 'AIza' atau 'AQ'.",
         false
       ),
     };

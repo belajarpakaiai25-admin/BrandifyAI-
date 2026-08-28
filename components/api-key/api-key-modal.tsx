@@ -132,7 +132,7 @@ export function ApiKeyModal() {
                         setKey(e.target.value);
                         if (state === "error") setState("idle");
                       }}
-                      placeholder="AIzaSy........................"
+                      placeholder="AIzaSy... atau AQ.Ab8R..."
                       autoComplete="off"
                       autoCorrect="off"
                       spellCheck={false}
